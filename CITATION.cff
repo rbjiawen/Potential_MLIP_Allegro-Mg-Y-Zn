@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  If you use the datasets, trained potential, training configuration, or any
+  derivative of these materials, please cite the associated article.
+title: Allegro Interatomic Potential and Datasets for Mg-Y-Zn Alloys
+type: dataset
+authors:
+  - family-names: Cao
+    given-names: Jiawen
+repository-code: https://github.com/rbjiawen/Potential_MLIP_Allegro-Mg-Y-Zn
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Cao
+      given-names: Jiawen
+    - family-names: Tao
+      given-names: Qiuling
+    - family-names: Zheng
+      given-names: Kaihong
+    - family-names: Pan
+      given-names: Fusheng
+    - family-names: Shi
+      given-names: Rongpei
+      orcid: https://orcid.org/0000-0002-5007-4249
+    - family-names: Liu
+      given-names: Xingjun
+      orcid: https://orcid.org/0000-0002-3015-8525
+  title: >-
+    An E(3)-Equivariant Interatomic Potential Uncovers the Atomistic Origin of
+    Solute and LPSO Strengthening in Mg-Y-Zn alloy
+  journal: Acta Materialia
+  year: 2026
+  start: 122582
+  doi: 10.1016/j.actamat.2026.122582

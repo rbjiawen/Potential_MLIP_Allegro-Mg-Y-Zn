@@ -1,0 +1,10 @@
+# VASP pseudopotentials are governed by the VASP license agreement and must not
+# be redistributed through this repository.
+/POTCAR
+
+# Files reserved for a later public release.
+/Allegro-f32-epoch-2099-RMSE-7.nequip.zip
+/Allegro-train.yaml
+/train-9138.xyz
+/test1-randspg_19518.xyz
+/test2-hydro-shear-shake-2110.xyz
