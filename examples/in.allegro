@@ -1,3 +1,4 @@
+# Compile and deploy the ZIP model package on the target machine before large-scale runs.
 # Run from the repository root after compiling the packaged potential:
 # lmp -in examples/in.allegro -var model Allegro-Mg-Y-Zn.nequip.pth
 # For a CUDA AOT model, pass a .nequip.pt2 file and use the documented Kokkos flags.
@@ -27,8 +28,6 @@ variable model index Allegro-Mg-Y-Zn.nequip.pth
 pair_style allegro
 pair_coeff * * ${model} Mg Zn Y
 
-neighbor 1.0 bin
-neigh_modify delay 0 every 1 check yes
 timestep 0.001
 thermo 1
 thermo_style custom step atoms pe ke etotal temp press

@@ -63,7 +63,7 @@ Each XYZ frame contains species, positions, forces, cell, total energy, stress, 
 
 ## Model and LAMMPS integration
 
-For deployment, see [MIR Group's LAMMPS interface documentation](https://github.com/mir-group/pair_nequip_allegro). A minimal input is provided in [`examples/in.allegro`](examples/in.allegro).
+For deployment, see the [NequIP documentation](https://nequip.readthedocs.io/en/latest/). Compile and deploy the packaged `.nequip.zip` model on the target compute machine before running large-scale simulations. A minimal input is provided in [`examples/in.allegro`](examples/in.allegro).
 
 The per-atom virial extensions used in this work are available in our [nequip-dev](https://github.com/rbjiawen/nequip-dev), [allegro-dev](https://github.com/rbjiawen/allegro-dev), and [pair_nequip_allegro](https://github.com/rbjiawen/pair_nequip_allegro) repositories.
 
