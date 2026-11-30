@@ -1,0 +1,37 @@
+# Run from the repository root after compiling the packaged potential:
+# lmp -in examples/in.allegro -var model Allegro-Mg-Y-Zn.nequip.pth
+# For a CUDA AOT model, pass a .nequip.pt2 file and use the documented Kokkos flags.
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+newton on
+
+# Illustrative solid solution, generated without an external structure file.
+lattice hcp 3.21
+region box block 0 5 0 4 0 4 units lattice
+create_box 3 box
+create_atoms 1 box
+
+# LAMMPS atom types: 1 = Mg, 2 = Zn, 3 = Y.
+set type 1 type/fraction 2 0.02 13579
+set type 1 type/fraction 3 0.02 24680
+mass 1 24.305
+mass 2 65.38
+mass 3 88.90584
+
+# Override with -var model <compiled-model.nequip.pth/pt2>.
+variable model index Allegro-Mg-Y-Zn.nequip.pth
+pair_style allegro
+pair_coeff * * ${model} Mg Zn Y
+
+neighbor 1.0 bin
+neigh_modify delay 0 every 1 check yes
+timestep 0.001
+thermo 1
+thermo_style custom step atoms pe ke etotal temp press
+
+# Evaluate the unrelaxed structure; no time integration is performed.
+run 0

@@ -1,0 +1,12 @@
+# Preserve the original released artifacts byte for byte.
+*.xyz -text
+*.nequip.zip binary
+/Allegro-train.yaml -text
+
+# Keep runnable scripts and documentation portable.
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+/examples/in.allegro text eol=lf
+/SHA256SUMS text eol=lf
