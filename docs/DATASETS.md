@@ -2,7 +2,7 @@
 
 ## Released files
 
-The model, YAML, and XYZ files are the original server files, with hashes in `SHA256SUMS`. They have not been deduplicated, relabeled, or reordered for this release.
+The model and XYZ files are the original server files, with hashes in `SHA256SUMS`. They have not been deduplicated, relabeled, or reordered for this release.
 
 | File | Frames | Total atoms | Atoms per frame | Role recorded in packaged model |
 | --- | ---: | ---: | ---: | --- |
@@ -45,7 +45,7 @@ for atoms in iread("train-9138.xyz", index=":"):
 
 ASE stress and LAMMPS pressure differ in sign and units. Use a deliberate conversion when comparing labels with LAMMPS thermodynamic output. There are 46 training frames with at least one nonperiodic direction; honor each frame's `pbc` flags when reading the data.
 
-## Training configuration and split roles
+## Packaged model configuration and split roles
 
 The model archive contains `model/config.yaml`, which records these original data names:
 
@@ -55,15 +55,7 @@ The model archive contains `model/config.yaml`, which records these original dat
 | Validation | `filtered_hydro-shear-shake_labeled-0.1-2110.xyz` | `test2-hydro-shear-shake-2110.xyz` |
 | Test | `filtered_test_19518.xyz` | `test1-randspg_19518.xyz` |
 
-The original external `Allegro-train.yaml` reverses the validation and test assignments relative to this archived configuration. To follow the roles recorded in the model package, run from the repository root:
-
-```bash
-nequip-train -cn Allegro-train \
-  data.val_file_path=test2-hydro-shear-shake-2110.xyz \
-  data.test_file_path=test1-randspg_19518.xyz
-```
-
-This is a new training run, not a restart: the packaged inference model does not include the optimizer state of the original run. The original callbacks select the best model, stop training, and reduce the learning rate according to **training per-atom energy RMSE**, not validation RMSE. Reusing the YAML preserves that behavior; choose an appropriate validation criterion for a new study.
+The model package contains its configuration metadata, but does not include the optimizer state needed to restart the original training run. The table above records the dataset roles found in that metadata.
 
 The architecture is `ParaAllegroModel`, the authors' extension for per-atom virials. It uses float32, a 6.5 Å maximum cutoff with element-pair cutoffs, `l_max=3`, one Allegro layer, 64 scalar features, 16 tensor features, and a ZBL pair contribution. The package metadata lists atom types `0=Mg`, `1=Zn`, `2=Y`.
 

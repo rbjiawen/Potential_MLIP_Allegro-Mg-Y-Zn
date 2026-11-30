@@ -2,6 +2,10 @@
 # be redistributed through this repository.
 /POTCAR
 
+# Local training and environment files are outside the public release.
+/Allegro-train.yaml
+/environment/
+
 # Compiled models and simulation output are generated locally.
 *.nequip.pth
 *.nequip.pt2
