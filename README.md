@@ -55,7 +55,7 @@ The original model and datasets are distributed byte for byte. File hashes are p
 | `SHA256SUMS` | SHA-256 checksums of the released model and datasets. |
 | `.gitignore` | Excludes licensed `POTCAR` files and generated run/compilation output. |
 | `.gitattributes` | Preserves released artifact bytes and uses Unix line endings for scripts. |
-| `README.md` | Release contents, citation, and quick start. |
+| `README.md` | Release contents, citation, key dependency versions, and deployment documentation links. |
 
 Each XYZ frame contains species, positions, forces, cell, total energy, stress, and periodic-boundary flags. Positions are in Å, energies in eV, forces in eV/Å, and ASE-format stress in eV/Å³. See [`docs/DATASETS.md`](docs/DATASETS.md) for details.
 
@@ -63,7 +63,7 @@ Each XYZ frame contains species, positions, forces, cell, total energy, stress, 
 
 ## Key runtime dependencies
 
-The following versions were inspected in the authors' Apptainer container and used for the CPU example below. They describe the runtime, rather than an exact reconstruction of the original training environment.
+The following versions were inspected in the authors' Apptainer runtime container.
 
 | Component | Version |
 | --- | --- |
@@ -80,51 +80,18 @@ The following versions were inspected in the authors' Apptainer container and us
 | Kokkos / Open MPI | 4.3.1 / 4.1.6 |
 | LAMMPS build compiler | GNU C++ 13.3.0, C++17 |
 
-The custom NequIP, Allegro, and LAMMPS interface sources are linked in [Model and LAMMPS integration](#model-and-lammps-integration). Matching upstream package version numbers alone does not provide the authors' per-atom virial extensions.
+## Model and LAMMPS integration
 
-## Minimal LAMMPS example
+For installation, model compilation, and LAMMPS deployment, follow MIR Group's official documentation:
 
-The inspected executable reports **LAMMPS 29 Aug 2024**, with the custom `pair_nequip_allegro` interface and the `allegro` / `allegro/kk` pair styles. Merely installing an unmodified LAMMPS release with the same date does not add these pair styles.
+- [NequIP installation and workflows](https://github.com/mir-group/nequip)
+- [Allegro installation and usage](https://github.com/mir-group/allegro)
+- [LAMMPS interface installation and usage](https://github.com/mir-group/pair_nequip_allegro)
+- [Model compilation for LAMMPS](https://nequip.readthedocs.io/en/latest/integrations/lammps/pair_styles.html)
 
-Activate a NequIP/Allegro environment with the dependencies above and ensure that `nequip-compile` and the patched `lmp` executable are on `PATH`. From the repository root, compile and run a CPU smoke check:
+A minimal input is provided in [`examples/in.allegro`](examples/in.allegro). It expects a compiled model and maps LAMMPS atom types 1, 2, and 3 to Mg, Zn, and Y, respectively.
 
-```bash
-CUDA_VISIBLE_DEVICES="" nequip-compile \
-  Allegro-f32-epoch-2099-RMSE-7.nequip.zip \
-  Allegro-Mg-Y-Zn.nequip.pth --mode torchscript --device cpu
-
-CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 lmp \
-  -in examples/in.allegro -var model Allegro-Mg-Y-Zn.nequip.pth
-```
-
-The essential potential settings are:
-
-```lammps
-units metal
-atom_style atomic
-newton on
-pair_style allegro
-pair_coeff * * ${model} Mg Zn Y
-```
-
-Here LAMMPS types 1, 2, and 3 represent **Mg, Zn, and Y**, respectively. The names on the `pair_coeff` line must match the actual type order in your structure. For a data file whose types are Mg, Y, Zn, use `Mg Y Zn` and the corresponding masses instead. The packaged `.nequip.zip` is not itself a LAMMPS-ready model file.
-
-The CPU example was verified with 320 atoms and completed `run 0` successfully, giving a potential energy of approximately −493.95678 eV. The input checks model integration; it does not perform equilibration or reproduce the article's mechanical tests. When using the authors' CUDA-linked executable in Apptainer, retain `--nv` even for a CPU run so that its CUDA driver libraries are available.
-
-For CUDA AOT compilation and Kokkos execution on compatible hardware:
-
-```bash
-nequip-compile \
-  Allegro-f32-epoch-2099-RMSE-7.nequip.zip \
-  Allegro-Mg-Y-Zn.nequip.pt2 \
-  --mode aotinductor --device cuda --target pair_allegro --tf32
-
-OMP_NUM_THREADS=1 lmp -k on g 1 -sf kk \
-  -pk kokkos newton on neigh full \
-  -in examples/in.allegro -var model Allegro-Mg-Y-Zn.nequip.pt2
-```
-
-The LAMMPS build must enable `NEQUIP_AOT_COMPILE` for `.nequip.pt2` models and target the GPU's architecture. The inspected Kokkos binary targets Ada/sm89; an RTX 3090 requires an Ampere/sm86 build. CUDA AOT/Kokkos execution was not validated on that mismatched hardware. Compiled AOT models depend on the target GPU and toolchain, so compile them locally.
+The per-atom virial extensions used in this work are available in our [nequip-dev](https://github.com/rbjiawen/nequip-dev), [allegro-dev](https://github.com/rbjiawen/allegro-dev), and [pair_nequip_allegro](https://github.com/rbjiawen/pair_nequip_allegro) repositories.
 
 ## Computational efficiency
 
@@ -147,12 +114,6 @@ The calculations used PBE projector-augmented-wave datasets in the following ord
 3. `PAW_PBE Zn 06Sep2000`
 
 The complete `POTCAR` is not distributed because VASP pseudopotential files are governed by the VASP license agreement. Licensed VASP users can reconstruct the file in the order above and verify it against the component and combined SHA-256 checksums in [`POTCAR.spec`](POTCAR.spec).
-
-## Model and LAMMPS integration
-
-For instructions on compiling and using NequIP/Allegro potentials with LAMMPS, see the [NequIP LAMMPS integration documentation](https://nequip.readthedocs.io/en/latest/integrations/lammps/pair_styles.html).
-
-The upstream [NequIP](https://github.com/mir-group/nequip) and [Allegro](https://github.com/mir-group/allegro) repositories provide the standard implementations. Our [nequip-dev](https://github.com/rbjiawen/nequip-dev) and [allegro-dev](https://github.com/rbjiawen/allegro-dev) branches add per-atom virial output. The corresponding LAMMPS interface is available in [pair_nequip_allegro](https://github.com/rbjiawen/pair_nequip_allegro).
 
 ## Contact
 
