@@ -55,26 +55,15 @@ The original model and datasets are distributed byte for byte. File hashes are p
 | `SHA256SUMS` | SHA-256 checksums of the released model and datasets. |
 | `.gitignore` | Excludes licensed `POTCAR` files and generated run/compilation output. |
 | `.gitattributes` | Preserves released artifact bytes and uses Unix line endings for scripts. |
-| `README.md` | Release contents, citation, key dependency versions, and deployment documentation links. |
+| `README.md` | Release contents, citation, and usage references. |
 
 Each XYZ frame contains species, positions, forces, cell, total energy, stress, and periodic-boundary flags. Positions are in Å, energies in eV, forces in eV/Å, and ASE-format stress in eV/Å³. See [`docs/DATASETS.md`](docs/DATASETS.md) for details.
 
 **Dataset roles:** the archived model configuration used the 2,110-frame set for validation and the 19,508-frame set for testing. An exact-coordinate audit found 57 geometries shared between the training set and the 19,508-frame set, so that set should not be described as a fully independent holdout without further curation.
 
-## Key runtime dependencies
-
-PyTorch **2.6.0+cu126** and CUDA **12.6**.
-
 ## Model and LAMMPS integration
 
-For installation, model compilation, and LAMMPS deployment, follow MIR Group's official documentation:
-
-- [NequIP installation and workflows](https://github.com/mir-group/nequip)
-- [Allegro installation and usage](https://github.com/mir-group/allegro)
-- [LAMMPS interface installation and usage](https://github.com/mir-group/pair_nequip_allegro)
-- [Model compilation for LAMMPS](https://nequip.readthedocs.io/en/latest/integrations/lammps/pair_styles.html)
-
-A minimal input is provided in [`examples/in.allegro`](examples/in.allegro). It expects a compiled model and maps LAMMPS atom types 1, 2, and 3 to Mg, Zn, and Y, respectively.
+For deployment, see [MIR Group's LAMMPS interface documentation](https://github.com/mir-group/pair_nequip_allegro). A minimal input is provided in [`examples/in.allegro`](examples/in.allegro).
 
 The per-atom virial extensions used in this work are available in our [nequip-dev](https://github.com/rbjiawen/nequip-dev), [allegro-dev](https://github.com/rbjiawen/allegro-dev), and [pair_nequip_allegro](https://github.com/rbjiawen/pair_nequip_allegro) repositories.
 
