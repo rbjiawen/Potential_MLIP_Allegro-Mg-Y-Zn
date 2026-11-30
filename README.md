@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.actamat.2026.122582-blue)](https://doi.org/10.1016/j.actamat.2026.122582)
 
-This repository provides the trained E(3)-equivariant Allegro interatomic potential and first-principles datasets for Mg-Y-Zn alloys and the study of solute and long-period stacking-ordered (LPSO) strengthening. It also includes a minimal LAMMPS input and the key dependency versions from the authors' Apptainer container.
+This repository provides the trained E(3)-equivariant Allegro potential and first-principles datasets for Mg-Y-Zn alloys, together with a minimal LAMMPS input.
 
 ## Citation
 
@@ -63,22 +63,7 @@ Each XYZ frame contains species, positions, forces, cell, total energy, stress, 
 
 ## Key runtime dependencies
 
-The following versions were inspected in the authors' Apptainer runtime container.
-
-| Component | Version |
-| --- | --- |
-| Apptainer / container OS | 1.1.9 / Ubuntu 24.04.3 LTS |
-| Python | 3.10.18 |
-| PyTorch | 2.6.0+cu126 |
-| NequIP | 0.13.1, authors' custom source |
-| Allegro (`nequip-allegro`) | 0.7.1, authors' custom source |
-| e3nn | 0.5.9 |
-| NumPy / ASE | 2.2.5 / 3.26.0 |
-| Triton | 3.2.0 |
-| CUDA toolkit (`nvcc`) | 12.6, V12.6.20 |
-| LAMMPS | 29 Aug 2024, with the custom Allegro pair interface |
-| Kokkos / Open MPI | 4.3.1 / 4.1.6 |
-| LAMMPS build compiler | GNU C++ 13.3.0, C++17 |
+PyTorch **2.6.0+cu126** and CUDA **12.6**.
 
 ## Model and LAMMPS integration
 
